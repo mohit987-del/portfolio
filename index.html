@@ -13,26 +13,48 @@
   <div class="bg-glow bg-glow-1"></div>
   <div class="bg-glow bg-glow-2"></div>
 
-  <nav class="nav" id="site-nav">
-    <div class="nav-top">
-      <a href="#about" class="nav-logo">MK</a>
-      <div class="nav-links">
-        <a href="#profiles">Profiles</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
+  <section class="mode-selector" id="mode-selector">
+    <div class="mode-shell">
+      <p class="eyebrow">Choose your interface</p>
+      <h1>How do you want to explore this portfolio?</h1>
+      <p class="mode-copy">
+        Open the visual portfolio directly, or navigate the same content through a command-line interface.
+      </p>
+      <div class="mode-actions">
+        <button type="button" class="mode-card mode-card-primary" id="enter-portfolio">
+          <span class="mode-card-title">Explore Portfolio</span>
+          <span class="mode-card-copy">Launch the visual portfolio experience.</span>
+        </button>
+        <button type="button" class="mode-card" id="enter-cli">
+          <span class="mode-card-title">Explore Portfolio by Command Line</span>
+          <span class="mode-card-copy">Navigate sections with `ls`, `cd`, `cat`, and more.</span>
+        </button>
       </div>
     </div>
-    <div class="nav-actions" aria-label="Primary links">
-      <a class="nav-chip nav-chip-primary" href="https://drive.google.com/file/d/1YXt2A60nm3jd3l4cTjkMWoXfjpOeYSCf/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
-      <a class="nav-chip" href="https://github.com/mohit987-del/" target="_blank" rel="noopener">GitHub</a>
-      <a class="nav-chip" href="https://www.linkedin.com/in/mohit-kumar-27a88421b/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="nav-chip" href="mailto:mohitkumar20021510@gmail.com">mohitkumar20021510@gmail.com</a>
-      <a class="nav-chip" href="tel:+919873909395">+91 98739 09395</a>
-    </div>
-  </nav>
+  </section>
 
-  <main>
+  <div class="portfolio-view is-hidden" id="portfolio-view">
+    <nav class="nav" id="site-nav">
+      <div class="nav-top">
+        <a href="#about" class="nav-logo">MK</a>
+        <div class="nav-links">
+          <a href="#profiles">Profiles</a>
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+        </div>
+      </div>
+      <div class="nav-actions" aria-label="Primary links">
+        <button type="button" class="nav-chip nav-chip-secondary" id="launch-cli-btn">CLI Mode</button>
+        <a class="nav-chip nav-chip-primary" href="https://drive.google.com/file/d/1YXt2A60nm3jd3l4cTjkMWoXfjpOeYSCf/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
+        <a class="nav-chip" href="https://github.com/mohit987-del/" target="_blank" rel="noopener">GitHub</a>
+        <a class="nav-chip" href="https://www.linkedin.com/in/mohit-kumar-27a88421b/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="nav-chip" href="mailto:mohitkumar20021510@gmail.com">mohitkumar20021510@gmail.com</a>
+        <a class="nav-chip" href="tel:+919873909395">+91 98739 09395</a>
+      </div>
+    </nav>
+
+    <main>
     <section id="about" class="hero">
       <p class="eyebrow">Software Engineer · Backend Systems · Competitive Programmer</p>
       <h1>Mohit Kumar</h1>
@@ -386,11 +408,32 @@
       </div>
     </section>
 
-  </main>
+    </main>
 
-  <footer>
-    <p>© 2026 Mohit Kumar</p>
-  </footer>
+    <footer>
+      <p>© 2026 Mohit Kumar</p>
+    </footer>
+  </div>
+
+  <section class="cli-view is-hidden" id="cli-view">
+    <div class="cli-shell">
+      <div class="cli-header">
+        <div>
+          <p class="eyebrow">CLI Mode</p>
+          <h2>Portfolio Terminal</h2>
+        </div>
+        <p class="cli-hint">Try `help`, `ls`, `cd profiles`, `cat leetcode`, or `portfolio`.</p>
+      </div>
+      <div class="cli-terminal">
+        <div class="cli-output" id="cli-output"></div>
+        <form class="cli-input-row" id="cli-form">
+          <label class="cli-prompt" for="cli-input">mohit@portfolio:<span id="cli-path">~</span>$</label>
+          <input id="cli-input" class="cli-input" type="text" autocomplete="off" spellcheck="false" />
+        </form>
+        <p class="cli-suggestion" id="cli-suggestion">Suggestions: ls, cd profiles, cat profiles -r, tree, portfolio</p>
+      </div>
+    </div>
+  </section>
 
   <script src="app.js"></script>
 </body>
