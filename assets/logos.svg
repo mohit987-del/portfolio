@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="logo-leetcode" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M13.483 2.004c.34 0 .653.17.84.453l6.857 11.818a.97.97 0 0 1-.84 1.453H15.72l-3.43-5.91 3.43-5.91h1.763zm-2.966 0l-3.43 5.91 3.43 5.91H3.66a.97.97 0 0 1-.84-1.453L9.677 2.457a.97.97 0 0 1 .84-.453h0z"/>
+  </symbol>
+  <symbol id="logo-codeforces" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M4.5 3h15v4.5h-4.5V21h-6V7.5H4.5V3zm3 6h9v1.5h-9V9zm0 3h9v1.5h-9V12zm0 3h6v1.5h-6V15z"/>
+  </symbol>
+  <symbol id="logo-codechef" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 5h2v2h-2V7zm0 4h2v6h-2v-6zm4-4h2v10h-2V7z"/>
+    <circle fill="currentColor" cx="12" cy="12" r="8" fill-opacity="0" stroke="currentColor" stroke-width="1.5"/>
+  </symbol>
+  <symbol id="logo-gfg" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M3 18V6l9-3 9 3v12l-9 3-9-3zm2-1.1l7 2.33 7-2.33V7.43l-7-2.33-7 2.33V16.9z"/>
+    <path fill="currentColor" d="M8 10h8v1.5H8V10zm0 3h5v1.5H8V13z"/>
+  </symbol>
+</svg>
