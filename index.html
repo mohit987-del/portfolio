@@ -8,12 +8,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 </head>
 <body>
-  <div class="bg-glow bg-glow-1"></div>
-  <div class="bg-glow bg-glow-2"></div>
+  <div class="bg-glow bg-glow-1" data-motion="glow"></div>
+  <div class="bg-glow bg-glow-2" data-motion="glow"></div>
 
-  <section class="mode-selector" id="mode-selector">
+  <section class="mode-selector" id="mode-selector" data-motion="mode-selector">
     <div class="mode-shell">
       <p class="eyebrow">Choose your interface</p>
       <h1>How do you want to explore this portfolio?</h1>
@@ -21,11 +23,11 @@
         Open the visual portfolio directly, or navigate the same content through a command-line interface.
       </p>
       <div class="mode-actions">
-        <button type="button" class="mode-card mode-card-primary" id="enter-portfolio">
+        <button type="button" class="mode-card mode-card-primary" id="enter-portfolio" data-motion="mode-card">
           <span class="mode-card-title">Explore Portfolio</span>
           <span class="mode-card-copy">Launch the visual portfolio experience.</span>
         </button>
-        <button type="button" class="mode-card" id="enter-cli">
+        <button type="button" class="mode-card" id="enter-cli" data-motion="mode-card">
           <span class="mode-card-title">Explore Portfolio by Command Line</span>
           <span class="mode-card-copy">Navigate sections with `ls`, `cd`, `cat`, and more.</span>
         </button>
@@ -55,10 +57,10 @@
     </nav>
 
     <main>
-    <section id="about" class="hero">
-      <p class="eyebrow">Software Engineer · Backend Systems · Competitive Programmer</p>
-      <h1>Mohit Kumar</h1>
-      <p class="hero-summary">
+    <section id="about" class="hero" data-motion="hero">
+      <p class="eyebrow" data-motion="hero-eyebrow">Software Engineer · Backend Systems · Competitive Programmer</p>
+      <h1 data-motion="hero-title">Mohit Kumar</h1>
+      <p class="hero-summary" data-motion="hero-summary">
         Backend engineer focused on distributed workflows, async processing, and production reliability.
         Ships systems that power real business operations — inventory ledgers, integration pipelines,
         and operational tooling at scale. Strong algorithmic depth through active competitive programming.
@@ -75,8 +77,8 @@
       </div>
     </section>
 
-    <section id="profiles" class="section">
-      <div class="section-head">
+    <section id="profiles" class="section" data-motion="profiles">
+      <div class="section-head" data-motion="section-head">
         <h2>Coding Profiles</h2>
         <p>Live competitive programming stats — fetched directly from platform APIs on each refresh.</p>
         <p class="refresh-note" id="profiles-refresh"></p>
@@ -84,8 +86,8 @@
       <div class="grid profiles-grid" id="profiles-grid"></div>
     </section>
 
-    <section id="experience" class="section">
-      <div class="section-head">
+    <section id="experience" class="section" data-motion="experience">
+      <div class="section-head" data-motion="section-head">
         <h2>Experience</h2>
         <p>Production systems with architectural and operational impact.</p>
       </div>
@@ -256,13 +258,13 @@
       </div>
     </section>
 
-    <section id="projects" class="section">
-      <div class="section-head">
+    <section id="projects" class="section" data-motion="projects">
+      <div class="section-head" data-motion="section-head">
         <h2>Projects</h2>
         <p>Architecture-first — not just what was built, but how systems were designed.</p>
       </div>
       <div class="grid projects-grid">
-        <article class="card project-card featured">
+        <article class="card project-card featured" data-motion="project-featured">
           <div class="project-label">Featured</div>
           <h3>CodeArena</h3>
           <p class="project-sub">Distributed coding evaluation platform</p>
@@ -305,8 +307,8 @@
       </div>
     </section>
 
-    <section id="skills" class="section">
-      <div class="section-head">
+    <section id="skills" class="section" data-motion="skills">
+      <div class="section-head" data-motion="section-head">
         <h2>Skills</h2>
         <p>Structured reference supporting the engineering narrative.</p>
       </div>
@@ -415,14 +417,19 @@
     </footer>
   </div>
 
-  <section class="cli-view is-hidden" id="cli-view">
+  <section class="cli-view is-hidden" id="cli-view" data-motion="cli-view">
     <div class="cli-shell">
       <div class="cli-header">
         <div>
           <p class="eyebrow">CLI Mode</p>
           <h2>Portfolio Terminal</h2>
         </div>
-        <p class="cli-hint">Try `help`, `ls`, `cd profiles`, `cat leetcode`, or `portfolio`.</p>
+        <div class="cli-controls">
+          <button type="button" class="nav-chip nav-chip-secondary" id="cli-sound-toggle" aria-pressed="false">
+            Sound: On
+          </button>
+          <p class="cli-hint">Try `help`, `ls`, `cd profiles`, `cat leetcode`, or `portfolio`.</p>
+        </div>
       </div>
       <div class="cli-terminal">
         <div class="cli-output" id="cli-output"></div>
